@@ -4,26 +4,52 @@ const router = express.Router();
 // Import student controller
 const studentController = require("../controllers/studentController");
 
-// Get all students
-router.get("/", studentController.getAllStudents);
+// Import authentication middleware
+const authenticateToken = require("../middleware/authMiddleware");
 
-// Search and filter students
-router.get("/search", studentController.searchStudents);
+// Import role authorization middleware
+const authorizeRole = require("../middleware/roleMiddleware");
 
-// Get student statistics
-router.get("/stats", studentController.getStudentStats);
+// Get all students (admin and user)
+router.get("/", authenticateToken, studentController.getAllStudents);
 
-// Get one student by ID
-router.get("/:id", studentController.getStudentById);
+// Search students (admin and user)
+router.get("/search", authenticateToken, studentController.searchStudents);
 
-// Create a new student
-router.post("/", studentController.createStudent);
+// Get statistics (admin only)
+router.get(
+    "/stats",
+    authenticateToken,
+    authorizeRole("admin"),
+    studentController.getStudentStats
+);
 
-// Update a student
-router.put("/:id", studentController.updateStudent);
+// Get one student (admin and user)
+router.get("/:id", authenticateToken, studentController.getStudentById);
 
-// Delete a student
-router.delete("/:id", studentController.deleteStudent);
+// Create student (admin only)
+router.post(
+    "/",
+    authenticateToken,
+    authorizeRole("admin"),
+    studentController.createStudent
+);
+
+// Update student (admin only)
+router.put(
+    "/:id",
+    authenticateToken,
+    authorizeRole("admin"),
+    studentController.updateStudent
+);
+
+// Delete student (admin only)
+router.delete(
+    "/:id",
+    authenticateToken,
+    authorizeRole("admin"),
+    studentController.deleteStudent
+);
 
 // Export router
 module.exports = router;
