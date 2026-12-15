@@ -1,6 +1,9 @@
 const express = require("express");
 const dotenv = require("dotenv");
 
+// Import logger middleware
+const logger = require("./middleware/logger");
+
 // Load environment variables
 dotenv.config();
 
@@ -12,6 +15,9 @@ const PORT = process.env.PORT || 5000;
 
 // Allow the server to read JSON data
 app.use(express.json());
+
+// Register logger middleware
+app.use(logger);
 
 // Home route
 app.get("/", (req, res) => {
