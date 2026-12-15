@@ -1,10 +1,14 @@
 const express = require("express");
+const dotenv = require("dotenv");
+
+// Load environment variables
+dotenv.config();
 
 // Create an Express application
 const app = express();
 
-// Choose the server port
-const PORT = 5000;
+// Get port from .env
+const PORT = process.env.PORT || 5000;
 
 // Allow the server to read JSON data
 app.use(express.json());
