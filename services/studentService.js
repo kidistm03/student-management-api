@@ -24,9 +24,23 @@ function createStudent(studentData) {
     return newStudent;
 }
 
+// Update an existing student
+function updateStudent(id, updatedData) {
+    const student = getStudentById(id);
+
+    if (!student) {
+        return null;
+    }
+
+    Object.assign(student, updatedData);
+
+    return student;
+}
+
 // Export service functions
 module.exports = {
     getAllStudents,
     getStudentById,
-    createStudent
+    createStudent,
+    updateStudent
 };

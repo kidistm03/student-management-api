@@ -43,9 +43,31 @@ function createStudent(req, res) {
     });
 }
 
+// Update an existing student
+function updateStudent(req, res) {
+    const id = req.params.id;
+    const updatedData = req.body;
+
+    const updatedStudent = studentService.updateStudent(id, updatedData);
+
+    if (!updatedStudent) {
+        return res.status(404).json({
+            success: false,
+            message: "Student not found"
+        });
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "Student updated successfully",
+        data: updatedStudent
+    });
+}
+
 // Export controller functions
 module.exports = {
     getAllStudents,
     getStudentById,
-    createStudent
+    createStudent,
+    updateStudent
 };
