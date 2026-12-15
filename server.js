@@ -4,6 +4,9 @@ const dotenv = require("dotenv");
 // Import logger middleware
 const logger = require("./middleware/logger");
 
+// Import student routes
+const studentRoutes = require("./routes/studentRoutes");
+
 // Load environment variables
 dotenv.config();
 
@@ -18,6 +21,9 @@ app.use(express.json());
 
 // Register logger middleware
 app.use(logger);
+
+// Register student routes
+app.use("/api/students", studentRoutes);
 
 // Home route
 app.get("/", (req, res) => {
