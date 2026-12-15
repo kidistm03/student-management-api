@@ -10,5 +10,8 @@ router.get("/", studentController.getAllStudents);
 // Get one student by ID
 router.get("/:id", studentController.getStudentById);
 
+// Create a new student
+router.post("/", studentController.createStudent);
+
 // Export router
 module.exports = router;

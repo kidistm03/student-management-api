@@ -17,7 +17,6 @@ function getStudentById(req, res) {
 
     const student = studentService.getStudentById(id);
 
-    // Check if student exists
     if (!student) {
         return res.status(404).json({
             success: false,
@@ -31,8 +30,22 @@ function getStudentById(req, res) {
     });
 }
 
+// Create a new student
+function createStudent(req, res) {
+    const studentData = req.body;
+
+    const newStudent = studentService.createStudent(studentData);
+
+    res.status(201).json({
+        success: true,
+        message: "Student created successfully",
+        data: newStudent
+    });
+}
+
 // Export controller functions
 module.exports = {
     getAllStudents,
-    getStudentById
+    getStudentById,
+    createStudent
 };
