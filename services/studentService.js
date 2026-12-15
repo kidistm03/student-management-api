@@ -5,7 +5,13 @@ function getAllStudents() {
     return students;
 }
 
-// Export the function
+// Get one student by ID
+function getStudentById(id) {
+    return students.find(student => student.id === Number(id));
+}
+
+// Export service functions
 module.exports = {
-    getAllStudents
+    getAllStudents,
+    getStudentById
 };
