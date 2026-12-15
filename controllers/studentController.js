@@ -64,10 +64,31 @@ function updateStudent(req, res) {
     });
 }
 
+// Delete a student
+function deleteStudent(req, res) {
+    const id = req.params.id;
+
+    const deletedStudent = studentService.deleteStudent(id);
+
+    if (!deletedStudent) {
+        return res.status(404).json({
+            success: false,
+            message: "Student not found"
+        });
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "Student deleted successfully",
+        data: deletedStudent
+    });
+}
+
 // Export controller functions
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
-    updateStudent
+    updateStudent,
+    deleteStudent
 };

@@ -16,5 +16,8 @@ router.post("/", studentController.createStudent);
 // Update a student
 router.put("/:id", studentController.updateStudent);
 
+// Delete a student
+router.delete("/:id", studentController.deleteStudent);
+
 // Export router
 module.exports = router;

@@ -37,10 +37,27 @@ function updateStudent(id, updatedData) {
     return student;
 }
 
+
+// Delete a student
+function deleteStudent(id) {
+    const studentIndex = students.findIndex(
+        student => student.id === Number(id)
+    );
+
+    if (studentIndex === -1) {
+        return null;
+    }
+
+    const deletedStudent = students.splice(studentIndex, 1);
+
+    return deletedStudent[0];
+}
+
 // Export service functions
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
-    updateStudent
+    updateStudent,
+    deleteStudent
 };
