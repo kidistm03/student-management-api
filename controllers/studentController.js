@@ -84,11 +84,30 @@ function deleteStudent(req, res) {
     });
 }
 
+
+ // Search and filter students
+function searchStudents(req, res) {
+    const filters = {
+        name: req.query.name,
+        course: req.query.course,
+        status: req.query.status
+    };
+
+    const students = studentService.searchStudents(filters);
+
+    res.status(200).json({
+        success: true,
+        count: students.length,
+        data: students
+    });
+}
+
 // Export controller functions
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
     updateStudent,
-    deleteStudent
+    deleteStudent,
+    searchStudents
 };

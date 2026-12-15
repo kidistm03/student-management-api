@@ -53,11 +53,41 @@ function deleteStudent(id) {
     return deletedStudent[0];
 }
 
+// Search and filter students
+function searchStudents(filters) {
+    let result = students;
+
+    // Search by student name
+    if (filters.name) {
+        result = result.filter(student =>
+            student.name.toLowerCase().includes(filters.name.toLowerCase())
+        );
+    }
+
+    // Filter by course
+    if (filters.course) {
+        result = result.filter(student =>
+            student.course.toLowerCase() === filters.course.toLowerCase()
+        );
+    }
+
+    // Filter by status
+    if (filters.status) {
+        result = result.filter(student =>
+            student.status.toLowerCase() === filters.status.toLowerCase()
+        );
+    }
+
+    return result;
+}
+
+
 // Export service functions
 module.exports = {
     getAllStudents,
     getStudentById,
     createStudent,
     updateStudent,
-    deleteStudent
+    deleteStudent,
+    searchStudents
 };

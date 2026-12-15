@@ -7,6 +7,9 @@ const studentController = require("../controllers/studentController");
 // Get all students
 router.get("/", studentController.getAllStudents);
 
+// Search and filter students
+router.get("/search", studentController.searchStudents);
+
 // Get one student by ID
 router.get("/:id", studentController.getStudentById);
 
