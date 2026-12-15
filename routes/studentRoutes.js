@@ -10,6 +10,9 @@ router.get("/", studentController.getAllStudents);
 // Search and filter students
 router.get("/search", studentController.searchStudents);
 
+// Get student statistics
+router.get("/stats", studentController.getStudentStats);
+
 // Get one student by ID
 router.get("/:id", studentController.getStudentById);
 

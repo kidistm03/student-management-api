@@ -81,6 +81,30 @@ function searchStudents(filters) {
     return result;
 }
 
+ // Get student statistics
+function getStudentStats() {
+    const totalStudents = students.length;
+
+    const activeStudents = students.filter(
+        student => student.status.toLowerCase() === "active"
+    ).length;
+
+    const inactiveStudents = students.filter(
+        student => student.status.toLowerCase() === "inactive"
+    ).length;
+
+    const averageGPA = totalStudents > 0
+        ? students.reduce((total, student) => total + student.gpa, 0) / totalStudents
+        : 0;
+
+    return {
+        totalStudents,
+        activeStudents,
+        inactiveStudents,
+        averageGPA: Number(averageGPA.toFixed(2))
+    };
+}
+
 
 // Export service functions
 module.exports = {
@@ -89,5 +113,6 @@ module.exports = {
     createStudent,
     updateStudent,
     deleteStudent,
-    searchStudents
+    searchStudents,
+    getStudentStats
 };

@@ -102,6 +102,16 @@ function searchStudents(req, res) {
     });
 }
 
+// Get student statistics
+function getStudentStats(req, res) {
+    const stats = studentService.getStudentStats();
+
+    res.status(200).json({
+        success: true,
+        data: stats
+    });
+}
+
 // Export controller functions
 module.exports = {
     getAllStudents,
@@ -109,5 +119,6 @@ module.exports = {
     createStudent,
     updateStudent,
     deleteStudent,
-    searchStudents
+    searchStudents,
+    getStudentStats
 };
