@@ -9,6 +9,11 @@ const authenticateToken = require("../middleware/authMiddleware");
 
 // Import role authorization middleware
 const authorizeRole = require("../middleware/roleMiddleware");
+const {
+    validateStudent,
+    validateStudentPatch,
+    checkStudentValidation
+} = require("../middleware/validateStudent");
 
 // Get all students (admin and user)
 router.get("/", authenticateToken, studentController.getAllStudents);
@@ -32,6 +37,8 @@ router.post(
     "/",
     authenticateToken,
     authorizeRole("admin"),
+    validateStudent,
+    checkStudentValidation,
     studentController.createStudent
 );
 
@@ -40,6 +47,18 @@ router.put(
     "/:id",
     authenticateToken,
     authorizeRole("admin"),
+    validateStudent,
+    checkStudentValidation,
+    studentController.updateStudent
+);
+// Partially update a student
+// Partially update a student
+router.patch(
+    "/:id",
+    authenticateToken,
+    authorizeRole("admin"),
+    validateStudentPatch,
+    checkStudentValidation,
     studentController.updateStudent
 );
 

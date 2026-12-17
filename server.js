@@ -3,6 +3,7 @@ const dotenv = require("dotenv");
 
 // Import middleware
 const logger = require("./middleware/logger");
+const errorHandler = require("./middleware/errorHandler");
 
 // Import routes
 const studentRoutes = require("./routes/studentRoutes");
@@ -66,6 +67,8 @@ app.use(logger);
 // Register routes
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
+// Global error handler
+app.use(errorHandler);
 
 // Home route
 app.get("/", (req, res) => {
